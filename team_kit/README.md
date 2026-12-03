@@ -11,8 +11,9 @@
 | --- | --- | --- |
 | **自动化发版** | `tools/publish_manager.py` | 查项目/分支/类型/车型/目标仓库、发版申请（自动前置校验与 `--dry-run`）、发版历史/撤回、SCM 审批/改版本/正式发版（`--yes` 二次确认护栏） |
 | **Gerrit 评审合入** | `tools/gerrit_manager.py` | 查仓库、待评审/我的 Change、详情与合入条件、Unified Diff 拉取（AI 辅助 Code Review）、打分评论、Rebase 与 Submit（`--yes` 护栏） |
-| **Jira 看板统计** | `tools/jira_stats.py` | 秒查 CAR-STD / CAR-PRO 个人与组内问题数，及黑花卡/CRASH/易感知/音频/SAB/升级/3天未更新等专项看板 |
-| **BugFlow 分析流** | `skills/bugflow/SKILL.md` | `App-AiHmi`（全类型）与 `App-Launcher` / `App-SystemUI`（重点 ANR/Crash，功能类仅初步分析不改代码）双轨定位规范 |
+| **Jira 看板统计** | `tools/jira_stats.py` | 秒查个人与组内问题数及专项看板数据 |
+| **BugFlow 完整工作流** | `tools/jira_workflow.py` + `skills/bugflow/SKILL.md` | Jira 扫单 `scan`、取单与附件下载 `fetch`、Wiki Markup 评价 `comment`、状态流转 `transition`、模块改派 `assign`、状态持久化 `record-state` |
+| **飞书大日志按需提取** | `tools/feishu_extract.py` + `skills/feishu-log-extract/SKILL.md` | 通过 HTTP Range 按需提取超大飞书云盘 ZIP 包中的 ANR / DropBox / 指定时段 logcat，免整包下载超时 |
 
 ---
 

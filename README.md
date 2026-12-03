@@ -12,7 +12,10 @@
 
 </div>
 
-`Tom Feishu Bot` 基于开源底座 [antigravity-feishu-bot](https://github.com/Level6me/antigravity-feishu-bot) 深度定制，通过飞书原生 WebSocket 长连接（无需公网 IP / Webhook）连接本地 AI Agent，深度集成 **自动化发版管理、Gerrit 代码评审与合入、Jira 看板统计与 `/bugflow` 缺陷分析、群聊 `@` 省 Token 门控**，并附带面向团队的 **跨 Agent 工具包（`team_kit/`）**，支持一键同步到 **Claude Code、Codex CLI、Trae CLI、WorkBuddy CLI**。
+`Tom Feishu Bot` 基于开源底座 [antigravity-feishu-bot](https://github.com/Level6me/antigravity-feishu-bot) 深度定制，通过飞书原生 WebSocket 长连接（无需公网 IP / Webhook）连接本地 AI Agent，深度集成 **自动化发版管理、Gerrit 代码评审与合入、Jira 看板统计与 `/bugflow` 5 阶段缺陷自动化、群聊 `@` 省 Token 门控**，并附带面向团队的 **跨 Agent 工具包（`team_kit/`）**，支持一键同步到 **Claude Code、Codex CLI、Trae CLI、WorkBuddy CLI**。
+
+> 📐 **系统架构与交互时序详解**：请参阅 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+> ⌨️ **完整飞书指令手册**：请参阅 [docs/BOT_COMMANDS_GUIDE.md](docs/BOT_COMMANDS_GUIDE.md)
 
 ---
 
@@ -178,8 +181,10 @@ tom_feishu_bot/
 │   ├── ai_memory/               # 长期记忆插件（/memory）
 │   ├── notes_manager/           # 随手记插件（/note, /notes）
 │   └── system_updater/          # 在线热更新插件（/update）
-├── team_kit/                    # 跨 Claude Code / Codex / Trae / WorkBuddy 团队套件
-├── docs/BOT_COMMANDS_GUIDE.md   # 完整指令使用手册
+├── team_kit/                    # 跨 Claude Code / Codex / Trae / WorkBuddy 团队套件（含完整 BugFlow 工具链）
+├── docs/
+│   ├── ARCHITECTURE.md          # 系统总体架构、交互时序与安全设计文档
+│   └── BOT_COMMANDS_GUIDE.md    # 完整指令使用手册
 └── tests/                       # 单元测试套件
 ```
 

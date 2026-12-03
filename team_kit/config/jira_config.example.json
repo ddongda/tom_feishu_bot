@@ -1,4 +1,11 @@
 {
   "base_url": "https://jira.example.internal",
-  "pat": "replace_with_your_jira_pat"
+  "pat": "replace_with_your_jira_pat",
+  "default_filter_id": "10002",
+  "module_assignees": {
+    "语音主链路": {"user": "asr_owner", "display": "语音主链路负责人"},
+    "语音适配层": {"user": "adapter_owner", "display": "语音适配层负责人"},
+    "VPA": {"user": "vpa_owner", "display": "VPA负责人"},
+    "系统中间件": {"user": "sys_owner", "display": "系统中间件负责人"}
+  }
 }
