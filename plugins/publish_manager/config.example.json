@@ -1,0 +1,18 @@
+{
+  "base_url": "http://publish.example.internal",
+  "timeout": 20,
+  "default_request_account": "dev_user",
+  "default_manage_account": "scm_admin",
+  "accounts": {
+    "dev_user": {
+      "label": "研发申请账号",
+      "scopes": ["request", "history"],
+      "token": "pat_replace_me"
+    },
+    "scm_admin": {
+      "label": "SCM管理账号",
+      "scopes": ["request", "history", "manage"],
+      "token": "pat_replace_me"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# 本地私密凭证文件（严禁提交）
+config/*.json
+!config/*.example.json
+__pycache__/
+*.pyc
+.env

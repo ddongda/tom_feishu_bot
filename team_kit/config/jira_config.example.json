@@ -1,0 +1,4 @@
+{
+  "base_url": "https://jira.example.internal",
+  "pat": "replace_with_your_jira_pat"
+}

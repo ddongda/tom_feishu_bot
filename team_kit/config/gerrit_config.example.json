@@ -1,0 +1,13 @@
+{
+  "base_url": "https://gerrit.example.internal",
+  "timeout": 20,
+  "verify_ssl": true,
+  "default_account": "your_username",
+  "accounts": {
+    "your_username": {
+      "username": "your_username",
+      "label": "你的姓名 (Gerrit)",
+      "token": "replace_with_your_gerrit_http_password"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "publish_manager",
+  "name": "🚀 自动化发版管理",
+  "version": "1.0.0",
+  "author": "Antigravity",
+  "description": "对接发版管理系统 API，支持飞书卡片与命令发起发版申请、查询历史、SCM 审批及二次确认正式发版",
+  "commands": ["/publish", "/pub"],
+  "enabled": true
+}

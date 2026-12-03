@@ -1,0 +1,13 @@
+{
+  "base_url": "http://publish.example.internal",
+  "timeout": 20,
+  "default_request_account": "your_username",
+  "default_manage_account": "your_username",
+  "accounts": {
+    "your_username": {
+      "label": "你的姓名",
+      "scopes": ["request", "history"],
+      "token": "pat_replace_with_your_publish_token"
+    }
+  }
+}

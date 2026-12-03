@@ -1,0 +1,9 @@
+{
+  "id": "gerrit_manager",
+  "name": "🔍 Gerrit 代码评审与合入管理",
+  "version": "1.0.0",
+  "author": "Antigravity",
+  "description": "对接 Gerrit REST API，支持飞书交互卡片查询仓库、浏览 Change 详情与 Diff、Code Review 打分及二次确认合入代码",
+  "commands": ["/gerrit", "/cr"],
+  "enabled": true
+}
