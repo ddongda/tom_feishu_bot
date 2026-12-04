@@ -175,6 +175,7 @@ tom_feishu_bot/
 ├── cards/                       # 飞书 Schema 1.0/2.0 交互卡片构建器
 ├── tools/                       # 纯标准库独立 CLI（publish / gerrit / jira_stats）
 ├── plugins/
+│   ├── nobug_stats/             # Jira Bug 0-Token 统计看板插件（/nobug）
 │   ├── publish_manager/         # 自动化发版飞书插件（/pub, /publish）
 │   ├── gerrit_manager/          # Gerrit 评审合入飞书插件（/gerrit, /cr）
 │   ├── cron_scheduler/          # 定时任务调度插件（/cron, /schedule）

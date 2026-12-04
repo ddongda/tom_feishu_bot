@@ -16,7 +16,20 @@
 
 ## 二、研发高频核心指令
 
-### 1. Jira Bug 自动化分析与修复（`/bugflow`）
+### 1. Jira Bug 统计看板（`/nobug`，0 Token 秒回）
+并发查询个人（CAR-STD / CAR-PRO）与团队负责人组（CAR-PRO）全部问题及待验证/Challenge 状态核查：
+
+| 命令 | 说明 |
+| --- | --- |
+| `/nobug` | 打开交互式统计总览卡（个人汇总 + 验证问题核查 + 团队负责人组按人分布 + 最新待处理 Top 5） |
+| `/nobug group` | 查看团队负责人组 CAR-PRO 问题明细（支持按待处理 / 待验证 / Challenge / 全部筛选及翻页） |
+| `/nobug me` | 查看个人 CAR-STD 与 CAR-PRO 未解决问题明细 |
+| `/nobug verify` | 专项核查个人与团队负责人组是否有待验证（`Pre-release` / `Verified`）或 `challenge` 问题 |
+| `/nobug <人名或域账号>` | 按指定人员查询其全部未解决/待验证/Challenge 明细（如 `/nobug member_a` 或 `/nobug 成员A`） |
+
+---
+
+### 2. Jira Bug 自动化分析与修复（`/bugflow`）
 支持 **App-AiHmi**（全类型问题）、**App-Launcher** 与 **App-SystemUI**（重点针对 ANR / Crash；其他功能类问题仅做初步分析、不改代码）。
 
 | 用法 | 说明 |

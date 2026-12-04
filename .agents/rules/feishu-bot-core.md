@@ -32,11 +32,16 @@ trigger: always_on
   - **升级问题看板**：`selectPageId=20006`（`https://jira.example.internal/secure/Dashboard.jspa?selectPageId=20006`）→ `--board 升级`
   - **3天状态未更新问题看板（P1）**：`selectPageId=20007`（`https://jira.example.internal/secure/Dashboard.jspa?selectPageId=20007`）→ `--board 3天未更新`
 - **Jira 统计默认走只读工具 `tools/jira_stats.py`（免权限审批，单次调用秒级返回）**：
+  - **飞书 0-Token 快捷统计插件**：用户可直接发送 `/nobug`（总览）、`/nobug me`（个人 CAR-STD/8797 明细）、`/nobug group`（团队负责人组明细）、`/nobug verify`（个人与团队负责人组待验证/Challenge 问题核查）。
   - 一键汇总上述 3 个常用车型/视角筛选器：`timeout 30 <BOT_ROOT>\venv\Scripts\python.exe <BOT_ROOT>\tools\jira_stats.py presets`（按需加 `--details` 含明细，或 `--only car-std` / `car-pro` / `car-pro-group`）
   - 看板 `20000`（`https://jira.example.internal/secure/Dashboard.jspa?selectPageId=20000`）全看板汇总：`timeout 30 <BOT_ROOT>\venv\Scripts\python.exe <BOT_ROOT>\tools\jira_stats.py dashboard`（按人统计追加 `--assignee me --details`）
   - 指定筛选器或车型 preset 明细：`timeout 30 <BOT_ROOT>\venv\Scripts\python.exe <BOT_ROOT>\tools\jira_stats.py issues --preset car-std`（或 `--filter-id <ID>`）
 - **禁止新建临时统计脚本**：严禁为了统计 Jira 在工作区临时创建 `query_*.py`、`parse_*.py` 等脚本文件。
 - **BugFix 深度处理**：涉及具体单号日志分析、代码修复、写 Jira 评论与状态流转时，使用 `~/.gemini/config/sidecars/jirabug/jira_workflow.py` 与 `<BUGFIX_DIR>` 目录。
+- **App Crash / ANR 系统侧转交边界（严格遵守）**：
+  - **转 `系统Framework`**（`--module 系统Framework`，接口人 `framework_owner`）：App Crash / ANR 解析完，确认属于 Framework 层系统服务（WMS / AMS / SurfaceFlinger / Input 等 Service）问题，转给系统 Framework 分析。
+  - **转 `系统架构`**（`--module 系统架构`，接口人 `arch_owner`）：① 类似 Binder 卡死类问题；② 依赖底层 QNX / GSL / Android VVM 问题；③ Framework 经过修改实在改不掉或实在分析不了卡住的问题（**转交前必须在评论中写明原因、说明分析到哪一步并粘贴真实源码片段，严禁纯 AI 臆测**）。
+  - Jira 评论与「原因分析」正文不写具体人名，仅写模块名（`系统Framework` / `系统架构`），改派经办人由 `jira_workflow.py assign` 执行。
 
 ## 5. 自动化发版管理规范
 - **统一入口工具**：所有发版申请、历史查询、SCM 审批、正式发版、改版本、负责人及车型仓库配置，统一通过 `<BOT_ROOT>\tools\publish_manager.py` 执行（凭证存于受 `.gitignore` 保护的 `plugins/publish_manager/config.json`，严禁明文打印或用 `curl` 拼装 Token）：

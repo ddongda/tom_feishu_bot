@@ -1,0 +1,9 @@
+{
+  "id": "nobug_stats",
+  "name": "📊 NoBug Jira 统计看板",
+  "version": "1.0.0",
+  "author": "Antigravity",
+  "description": "零 Token 秒查个人（CAR-STD/8797）与团队负责人组 Jira Bug 汇总、明细及待验证/Challenge 问题核查",
+  "commands": ["/nobug"],
+  "enabled": true
+}
